@@ -1,0 +1,43 @@
+WRITTEN-ANSWER MODE: AI EXAMINER SETUP (free, about 15 minutes, once)
+=====================================================================
+How it works: Devu types her answer. The site sends the question, her answer and the marking points to Groq's free AI.
+The AI ticks which points she covered and the site adds up the marks. She sees marks, what she missed, a tip and the model answer.
+
+STEP 1. Get a free Groq key
+  1. Go to console.groq.com and sign up (free, no card).
+  2. API Keys > Create API Key. Copy it (starts with gsk_). Keep it private.
+
+STEP 2. Pick ONE way to give the site the key
+
+  OPTION A (simplest, no extra account): Devu pastes the key once
+    - Send Devu the key privately (not in a public place).
+    - On her site: start any Written quiz. It asks for the key. She pastes it once. It is saved only in her browser.
+    - Later changes: My results > AI settings.
+    Do NOT put the key inside config.js or any file on GitHub. The repo is public and the key would leak.
+
+  OPTION B (best, key stays hidden): a free Cloudflare Worker
+    1. Make a free account at dash.cloudflare.com.
+    2. Workers & Pages > Create > Create Worker > give it a name (e.g. devu-ai) > Deploy.
+    3. Click Edit code, delete everything, paste the whole of worker.js from this folder > Deploy.
+    4. Settings > Variables and Secrets > Add:
+         GROQ_API_KEY   (type: Secret)  = your gsk_ key
+         ALLOWED_ORIGIN (type: Text)    = https://YOURNAME.github.io     (no slash at the end, no /devu-quiz)
+    5. Copy the Worker address (https://devu-ai.YOURNAME.workers.dev).
+    6. In config.js set:   ai: { endpoint: "https://devu-ai.YOURNAME.workers.dev", model: "openai/gpt-oss-120b" }
+    7. Upload config.js to GitHub. Now Devu never sees or needs the key.
+
+STEP 3. Test
+  Open her site, choose a topic > Written answers > write a few lines > Check my answer.
+  First test with your own answer so you can compare what the AI says.
+
+LIMITS AND TIPS
+  - Free Groq has per-minute and per-day limits. A whole-exam marks one answer at a time with a short pause. If the AI is busy
+    the site says so and she can press Try again, or skip marking and self-check against the model answer.
+  - If marking fails for every answer, the model name may have changed. Check the model list at console.groq.com/docs/models
+    and change "model" in config.js (Option B: add a GROQ_MODEL text variable in the Worker).
+  - The AI can be slightly off on marks, so treat the score as a good guide, not an official mark. The checklist of points and the
+    model answer are what teach her.
+
+ADDING WRITTEN QUESTIONS EACH DAY (optional, same folder, second file)
+  Name it days/YYYY-MM-DD-w.js. Use the same topic name as the MCQ file for that day so they join under one card.
+  See PROMPT.txt for the prompt to give Claude.

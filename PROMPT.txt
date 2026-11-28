@@ -1,0 +1,14 @@
+Here are my girlfriend's notes for today (topic: ____ , date: YYYY-MM-DD). Make 25-30 MCQs for CS Executive Tax/law
+exam practice, only from facts clearly in the notes, plus 4-5 small numerical examples. Reply ONLY with a file in this format:
+DEVU_DAYS.push({date:"YYYY-MM-DD", topic:"...", questions:[{q:"...", a:"correct", w:["wrong1","wrong2","wrong3"], why:"short reason"}]});
+Correct answer always in "a", exactly 3 wrong answers in "w", plausible wrong answers, and a one-line "why" for each.
+
+
+WRITTEN QUESTIONS (new)
+Here are the topics/notes for today (topic: ____, date: YYYY-MM-DD). Make 4 exam-style written questions for CS Executive
+(5 marks each, like the real paper: explain, state, distinguish, short numerical or case). Reply ONLY with a file:
+DEVU_DAYS.push({date:"YYYY-MM-DD", topic:"SAME TOPIC NAME AS MCQ FILE", written:[
+ {q:"Question?", marks:5, points:["point 1 the examiner looks for","point 2","point 3","point 4","point 5"], model:"A full model answer in 5-8 lines."}
+]});
+Rules: exactly one point per mark, every point a clear fact (section numbers and figures included), based on current law for Dec 2026.
+Save as days/YYYY-MM-DD-w.js
